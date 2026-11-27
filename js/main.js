@@ -1,14 +1,9 @@
-/* ==========================================================================
-   V-TEC — Motor de Pre-selección Vehicular (Taggle Inc.)
-   Implementación funcional de las 30 Historias de Usuario Core
-   ========================================================================== */
+/*aqui esta todo el chiste del motor chavales*/
 
 (() => {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     1. Catálogo de Carrocerías, Prioridades e Íconos SVG
-     ------------------------------------------------------------------------ */
+  /*catalogo de carroceriias - prioridades*/
   const BODY_TYPES = [
     {
       id: 'Sedán',
@@ -87,11 +82,9 @@
     }
   ];
 
-  /* ------------------------------------------------------------------------
-     2. Dataset Local del Mercado Peruano de Segunda Mano (Precios en Soles)
-     ------------------------------------------------------------------------ */
+  /*dataset de los coches en soles y para perú obvio*/
   const VEHICLES = [
-    // --- SEDÁN ---
+    // SEDANES:
     {
       id: 'nissan-primera',
       brand: 'Nissan',
@@ -112,11 +105,11 @@
         traccion: 'Delantera (FWD)'
       },
       supportLevel: 'Alto',
-      supportText: 'Motor de distribución por cadena muy conocido por mecánicos locales; repuestos mecánicos accesibles en Lima y costa peruana.',
+      supportText: 'Motor de distribución por cadena muy conocido por mecánicos locales y esencia del GA16; repuestos mecánicos accesibles en Lima y costa peruana.',
       complexMaintenance: false,
       complexReason: '',
       tipTitle: 'Confirma que el timón sea original o bien convertido',
-      tipText: 'Muchos sedanes noventeros fueron convertidos; revisa cremallera, tablero y cableado bajo el timón antes de cerrar trato.'
+      tipText: 'Muchos sedanes JDM noventeros fueron convertidos; revisa cremallera, tablero y cableado bajo el timón antes de cerrar trato.'
     },
     {
       id: 'corolla-90s',
@@ -124,8 +117,8 @@
       model: 'Corolla (8va / 9na Gen)',
       years: '1998-2006',
       body: 'Sedán',
-      priceMin: 13000,
-      priceMax: 24000,
+      priceMin: 6000,
+      priceMax: 20000,
       summary: 'El estándar de durabilidad low-cost en Perú: repuestos en cada esquina y mecánica simple.',
       scores: { deportividad: 5, comodidad: 7, ahorro: 8, mantenimiento: 10, offroad: 3 },
       consumption: { main: '40 - 46 km/gal', urban: '38 km/gal', highway: '50 km/gal', mixed: '43 km/gal' },
@@ -141,7 +134,7 @@
       supportText: 'Máxima disponibilidad de repuestos originales y alternativos en Lima y todas las provincias del país a precios muy económicos.',
       complexMaintenance: false,
       complexReason: '',
-      tipTitle: 'Verifica que no haya tenido uso intensivo de taxi',
+      tipTitle: 'Verifica que no haya tenido uso intensivo de taxi o carga',
       tipText: 'Revisa desgaste de pedales, timón, compresión de motor y registro de kilometraje en revisiones técnicas.'
     },
     {
@@ -150,8 +143,8 @@
       model: 'Yaris Sedán',
       years: '2010-2017',
       body: 'Sedán',
-      priceMin: 23000,
-      priceMax: 39000,
+      priceMin: 16000,
+      priceMax: 30000,
       summary: 'Ahorro sobresaliente de combustible y rentabilidad probada para ciudad o trabajo urbano.',
       scores: { deportividad: 4, comodidad: 7, ahorro: 10, mantenimiento: 10, offroad: 2 },
       consumption: { main: '48 - 55 km/gal', urban: '46 km/gal', highway: '58 km/gal', mixed: '51 km/gal' },
@@ -177,7 +170,7 @@
       years: '2007-2014',
       body: 'Sedán',
       priceMin: 24000,
-      priceMax: 41000,
+      priceMax: 32000,
       summary: 'Manejo deportivo y cabina moderna con mecánica confiable si se mantiene a tiempo.',
       scores: { deportividad: 9, comodidad: 8, ahorro: 7, mantenimiento: 7, offroad: 2 },
       consumption: { main: '38 - 44 km/gal', urban: '35 km/gal', highway: '48 km/gal', mixed: '40 km/gal' },
@@ -223,15 +216,15 @@
       tipText: 'Evita unidades con cascabeleo o historial de gasolina de bajo octanaje; revisa limpieza de inyectores.'
     },
 
-    // --- STATION WAGON ---
+    // Station Wagons:
     {
       id: 'legacy-90s',
       brand: 'Subaru',
       model: 'Legacy Touring Wagon',
       years: '1994-2002',
       body: 'Station Wagon',
-      priceMin: 8500,
-      priceMax: 18000,
+      priceMin: 6500,
+      priceMax: 19000,
       summary: 'Low-cost con tracción AWD real, gran espacio de carga y marcha muy estable en ruta.',
       scores: { deportividad: 7, comodidad: 8, ahorro: 6, mantenimiento: 6, offroad: 8 },
       consumption: { main: '30 - 36 km/gal', urban: '27 km/gal', highway: '39 km/gal', mixed: '32 km/gal' },
@@ -248,7 +241,7 @@
       complexMaintenance: true,
       complexReason: 'El motor Boxer (pistones opuestos) exige mecánicos que conozcan el cambio de empaques de culata y distribución.',
       tipTitle: 'Revisa empaques de culata y recalentamiento',
-      tipText: 'En motores EJ noventeros verifica que no haya aceite en el refrigerante ni fugas en tapas laterales antes de comprar.'
+      tipText: 'En motores EJ noventeros de este tipo verifica que no haya aceite en el refrigerante ni fugas en tapas laterales antes de comprar.'
     },
     {
       id: 'toyota-carib',
@@ -256,7 +249,7 @@
       model: 'Sprinter Carib / Corolla Touring',
       years: '1993-2001',
       body: 'Station Wagon',
-      priceMin: 9500,
+      priceMin: 7500,
       priceMax: 18000,
       summary: 'Mecánica tradicional sin electrónica compleja, guerrera para provincia y carga liviana.',
       scores: { deportividad: 5, comodidad: 6, ahorro: 8, mantenimiento: 9, offroad: 8 },
@@ -282,10 +275,10 @@
       model: 'Probox / Succeed',
       years: '2004-2014',
       body: 'Station Wagon',
-      priceMin: 18000,
-      priceMax: 32000,
+      priceMin: 7000,
+      priceMax: 27000,
       summary: 'Herramienta de trabajo incansable: maletera gigante, mecánica simple y repuestos baratísimos.',
-      scores: { deportividad: 3, comodidad: 5, ahorro: 9, mantenimiento: 10, offroad: 7 },
+      scores: { deportividad: 3, comodidad: 5, ahorro: 9, mantenimiento: 10, offroad: 4 },
       consumption: { main: '44 - 50 km/gal', urban: '42 km/gal', highway: '52 km/gal', mixed: '46 km/gal' },
       specs: {
         motor: '1.5L VVT-i (1NZ-FE)',
@@ -293,7 +286,7 @@
         torque: '138 Nm a 4,200 rpm',
         caja: 'Mecánica 5 vel. / Automática',
         combustible: 'Gasolina / GLP',
-        traccion: 'Delantera / 4WD opcional'
+        traccion: 'Delantera'
       },
       supportLevel: 'Alto',
       supportText: 'Uno de los vehículos con mayor soporte de repuestos en costa y sierra peruana; reparable con herramientas básicas.',
@@ -336,9 +329,9 @@
       model: 'Starlet / Yaris Hatchback',
       years: '1997-2005',
       body: 'Hatchback',
-      priceMin: 10000,
+      priceMin: 6000,
       priceMax: 19000,
-      summary: 'Primer auto ideal low-cost: económico en gasolina, fácil de estacionar y baratísimo de reparar.',
+      summary: 'Primer auto ideal low-cost: económico en gasolina, fácil de estacionar y baratísimo de reparar, también posee su versión GT que es muy divertido y ágil por su relación potencia/peso.',
       scores: { deportividad: 6, comodidad: 6, ahorro: 10, mantenimiento: 10, offroad: 2 },
       consumption: { main: '48 - 56 km/gal', urban: '46 km/gal', highway: '60 km/gal', mixed: '52 km/gal' },
       specs: {
@@ -362,8 +355,8 @@
       model: 'Swift Hatchback',
       years: '2012-2018',
       body: 'Hatchback',
-      priceMin: 22000,
-      priceMax: 38000,
+      priceMin: 17000,
+      priceMax: 35000,
       summary: 'Compacto, ágil para estacionar y con uno de los mejores consumos urbanos del mercado.',
       scores: { deportividad: 7, comodidad: 7, ahorro: 10, mantenimiento: 9, offroad: 2 },
       consumption: { main: '50 - 58 km/gal', urban: '48 km/gal', highway: '62 km/gal', mixed: '54 km/gal' },
@@ -440,7 +433,7 @@
       model: 'Golf 1.4 TSI (Mk7)',
       years: '2015-2018',
       body: 'Hatchback',
-      priceMin: 44000,
+      priceMin: 40000,
       priceMax: 64000,
       summary: 'Sensación deportiva europea, gran calidad de marcha y respuesta turbo inmediata.',
       scores: { deportividad: 10, comodidad: 9, ahorro: 8, mantenimiento: 4, offroad: 2 },
@@ -471,7 +464,7 @@
       priceMin: 16000,
       priceMax: 27000,
       summary: 'SUV 4x4 real con chasis independiente a precio aterrizado y mecánica fácil de mantener.',
-      scores: { deportividad: 5, comodidad: 6, ahorro: 7, mantenimiento: 8, offroad: 9 },
+      scores: { deportividad: 5, comodidad: 6, ahorro: 7, mantenimiento: 8, offroad: 10 },
       consumption: { main: '30 - 36 km/gal', urban: '28 km/gal', highway: '38 km/gal', mixed: '32 km/gal' },
       specs: {
         motor: '2.0L 4 cilindros (J20A)',
@@ -494,10 +487,10 @@
       model: 'Montero Sport',
       years: '2001-2008',
       body: 'SUV',
-      priceMin: 22000,
+      priceMin: 20000,
       priceMax: 35000,
       summary: 'Gran capacidad fuera de pista con una cabina cómoda para viajes largos.',
-      scores: { deportividad: 5, comodidad: 7, ahorro: 5, mantenimiento: 7, offroad: 9 },
+      scores: { deportividad: 5, comodidad: 7, ahorro: 5, mantenimiento: 7, offroad: 10 },
       consumption: { main: '26 - 30 km/gal', urban: '24 km/gal', highway: '32 km/gal', mixed: '28 km/gal' },
       specs: {
         motor: '3.0L V6 / 2.5L Turbo Diésel',
@@ -520,7 +513,7 @@
       model: 'Land Cruiser Prado J90',
       years: '1996-2002',
       body: 'SUV',
-      priceMin: 25000,
+      priceMin: 22000,
       priceMax: 40000,
       summary: 'Confiabilidad legendaria, tracción 4x4 y amplio soporte en todo el Perú.',
       scores: { deportividad: 5, comodidad: 8, ahorro: 4, mantenimiento: 8, offroad: 10 },
@@ -546,10 +539,10 @@
       model: 'Grand Vitara (3ra Gen)',
       years: '2006-2012',
       body: 'SUV',
-      priceMin: 26000,
+      priceMin: 18000,
       priceMax: 39000,
       summary: 'Equilibra consumo, maniobrabilidad urbana y una tracción 4x4 competente.',
-      scores: { deportividad: 6, comodidad: 7, ahorro: 7, mantenimiento: 8, offroad: 8 },
+      scores: { deportividad: 6, comodidad: 8, ahorro: 7, mantenimiento: 8, offroad: 8 },
       consumption: { main: '32 - 36 km/gal', urban: '30 km/gal', highway: '38 km/gal', mixed: '34 km/gal' },
       specs: {
         motor: '2.0L / 2.4L 4 cilindros DOHC',
@@ -575,7 +568,7 @@
       priceMin: 36000,
       priceMax: 54000,
       summary: 'Alta confiabilidad diaria, valor de reventa sólido y mantenimiento predecible.',
-      scores: { deportividad: 6, comodidad: 8, ahorro: 7, mantenimiento: 9, offroad: 6 },
+      scores: { deportividad: 6, comodidad: 8, ahorro: 7, mantenimiento: 9, offroad: 7 },
       consumption: { main: '34 - 38 km/gal', urban: '31 km/gal', highway: '40 km/gal', mixed: '35 km/gal' },
       specs: {
         motor: '2.4L 4 cilindros (2AZ-FE)',
@@ -619,17 +612,17 @@
       tipText: 'Solicita pruebas de temperatura de transmisión y comprobantes de cambio de aceite CVT cada 40,000 km.'
     },
 
-    // --- PICK UP ---
+    //Pick Ups
     {
       id: 'nissan-d21',
       brand: 'Nissan',
       model: 'Pick Up D21 / Terrano',
       years: '1995-2004',
       body: 'Pick Up',
-      priceMin: 16000,
-      priceMax: 27000,
+      priceMin: 9000,
+      priceMax: 25000,
       summary: 'Pick-up clásica 100% mecánica, sin sensores electrónicos y con muelles hechos para chacra.',
-      scores: { deportividad: 3, comodidad: 4, ahorro: 7, mantenimiento: 10, offroad: 9 },
+      scores: { deportividad: 3, comodidad: 3, ahorro: 8, mantenimiento: 10, offroad: 9 },
       consumption: { main: '28 - 34 km/gal', urban: '26 km/gal', highway: '35 km/gal', mixed: '30 km/gal' },
       specs: {
         motor: '2.4L Gasolina (KA24) / 2.7L Diésel (TD27)',
@@ -652,8 +645,8 @@
       model: 'Frontier / Navara D22 (TD27)',
       years: '2004-2012',
       body: 'Pick Up',
-      priceMin: 26000,
-      priceMax: 42000,
+      priceMin: 16000,
+      priceMax: 40000,
       summary: 'Mecánica diésel pura sin sensores complicados, suspensión de muelles hecha para carga.',
       scores: { deportividad: 4, comodidad: 5, ahorro: 7, mantenimiento: 10, offroad: 10 },
       consumption: { main: '29 - 35 km/gal', urban: '27 km/gal', highway: '36 km/gal', mixed: '31 km/gal' },
@@ -678,7 +671,7 @@
       model: 'Actyon Sports / Musso Pick Up',
       years: '2012-2017',
       body: 'Pick Up',
-      priceMin: 28000,
+      priceMin: 25000,
       priceMax: 43000,
       summary: 'Cabina más cómoda a precio accesible, pero exige mayor cuidado en repuestos.',
       scores: { deportividad: 5, comodidad: 8, ahorro: 7, mantenimiento: 5, offroad: 7 },
@@ -730,7 +723,7 @@
       model: 'Hilux 4x4 (7ma Gen)',
       years: '2006-2014',
       body: 'Pick Up',
-      priceMin: 46000,
+      priceMin: 37000,
       priceMax: 74000,
       summary: 'La reina del trabajo pesado en el Perú: chasis indestructible, muelles y soporte total.',
       scores: { deportividad: 5, comodidad: 6, ahorro: 7, mantenimiento: 9, offroad: 10 },
@@ -751,7 +744,7 @@
       tipText: 'En motores Common Rail con alto kilometraje, revisa humo negro excesivo o golpeteo en arranque en frío.'
     },
 
-    // --- CROSSOVER ---
+    //Crossovers
     {
       id: 'suzuki-sx4',
       brand: 'Suzuki',
@@ -810,7 +803,7 @@
       model: 'XV 2.0i AWD',
       years: '2013-2018',
       body: 'Crossover',
-      priceMin: 36000,
+      priceMin: 30000,
       priceMax: 56000,
       summary: 'Tamaño urbano ágil con altura libre real y tracción integral para viajes a la sierra.',
       scores: { deportividad: 7, comodidad: 8, ahorro: 8, mantenimiento: 6, offroad: 8 },
@@ -836,7 +829,7 @@
       model: 'Creta 1.6',
       years: '2016-2020',
       body: 'Crossover',
-      priceMin: 42000,
+      priceMin: 40000,
       priceMax: 60000,
       summary: 'Alta para los baches de Lima, económica de mantener y con excelente reventa.',
       scores: { deportividad: 5, comodidad: 8, ahorro: 8, mantenimiento: 9, offroad: 5 },
@@ -857,7 +850,7 @@
       tipText: 'Revisa discos delanteros y amortiguadores traseros; la mecánica base es sencilla y confiable.'
     },
 
-    // --- VAN / MONOVOLUMEN ---
+    //Van y Monovolumen
     {
       id: 'suzuki-apv',
       brand: 'Suzuki',

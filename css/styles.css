@@ -1,13 +1,8 @@
-/* ==========================================================================
-   V-TEC Design System — Guía de Estilos (Regla 60-30-10)
-   ========================================================================== */
 :root {
-  /* 60% Fondos claros */
   --bg-cream: #F6F8F5;
   --bg-white: #FFFFFF;
   --bg-soft-warm: #FFF7F2;
 
-  /* 30% Verdes y tipografía */
   --primary: #0C625D;
   --primary-dark: #074D49;
   --primary-deep: #063936;
@@ -18,14 +13,12 @@
   --border: #D8E2DE;
   --border-strong: #B9C8C3;
 
-  /* 10% Acento y alertas */
   --accent: #C9612C;
   --accent-soft: #FCECE4;
   --accent-border: #EBBFA9;
   --danger: #B42318;
   --danger-bg: #FEF3F2;
 
-  /* Tipografía y layout */
   --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -37,9 +30,7 @@
   --max-width: 1180px;
 }
 
-/* ==========================================================================
-   Reset & Accesibilidad Base (HU-30 / WCAG 2.2)
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -93,14 +84,12 @@ a {
   text-align: center;
 }
 
-/* Foco de teclado naranja grueso (Guía de estilos + HU-30) */
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Enlace de salto para lectores de pantalla y teclado */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -130,9 +119,7 @@ a {
   }
 }
 
-/* ==========================================================================
-   Contenedores & Tipografía
-   ========================================================================== */
+
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -179,9 +166,7 @@ a {
   max-width: 660px;
 }
 
-/* ==========================================================================
-   Botones y Badges (Altura mínima táctil 48px)
-   ========================================================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -311,9 +296,7 @@ a {
   background-color: var(--mint);
 }
 
-/* ==========================================================================
-   Cabecera / Navegación Global (HU-19)
-   ========================================================================== */
+
 .site-header {
   position: sticky;
   top: 0;
@@ -399,9 +382,7 @@ a {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* ==========================================================================
-   Hero Section (HU-21)
-   ========================================================================== */
+
 .hero-section {
   padding: 64px 0 72px;
   background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-cream) 100%);
@@ -516,9 +497,7 @@ a {
   color: var(--ink);
 }
 
-/* ==========================================================================
-   Cómo funciona (HU-22)
-   ========================================================================== */
+
 .how-section {
   background-color: var(--bg-cream);
 }
@@ -572,9 +551,7 @@ a {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Contenedor del Wizard Interactivo (HU-01 a HU-18)
-   ========================================================================== */
+
 .wizard-section {
   padding-top: 24px;
 }
@@ -683,9 +660,7 @@ a {
   font-weight: 700;
 }
 
-/* ==========================================================================
-   Paso 1: Tarjetas de Carrocería (4 cols Desktop, 2 Tablet, 1 Mobile)
-   ========================================================================== */
+/*Tarjetas de las carrocerias */
 .body-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -768,9 +743,7 @@ a {
   line-height: 1.4;
 }
 
-/* ==========================================================================
-   Paso 2: Tarjetas de Prioridades + Nivel de importancia (HU-06 a HU-09)
-   ========================================================================== */
+/* prioridades e importancia coso*/
 .counter-pill {
   padding: 8px 16px;
   border-radius: var(--radius-sm);
@@ -956,9 +929,7 @@ a {
   padding: 2px 4px;
 }
 
-/* ==========================================================================
-   Paso 3: Presupuesto Real y Sliders (HU-10, HU-18)
-   ========================================================================== */
+/* presupuesto y sliders*/
 .budget-card {
   max-width: 680px;
   margin: 0 auto;
@@ -1087,9 +1058,7 @@ a {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Estado de Carga (HU-26)
-   ========================================================================== */
+/* estadp de carga*/
 .loading-view {
   padding: 72px 16px;
   text-align: center;
@@ -1114,9 +1083,7 @@ a {
   }
 }
 
-/* ==========================================================================
-   Pantalla de Resultados (HU-11, HU-12, HU-13, HU-17, HU-31, HU-42)
-   ========================================================================== */
+/*pantalla de resultados*/
 .results-banner {
   background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 100%);
   color: var(--bg-white);
@@ -1336,7 +1303,7 @@ a {
   border-color: var(--primary);
 }
 
-/* Aviso de tensión / atributo a ceder (HU-13, HU-14) */
+/* aviso de tension y que atributo se deberia de ceder*/
 .tension-card {
   margin-top: 28px;
   padding: 24px;
@@ -1407,9 +1374,7 @@ a {
   gap: 12px;
 }
 
-/* ==========================================================================
-   Ficha de Detalle Técnica y Soporte en Perú (HU-15, HU-16, HU-43, HU-44)
-   ========================================================================== */
+/*ficha de detalles tenicos y el soporte que tiene en cerru*/
 .detail-back-btn {
   margin-bottom: 14px;
   padding-left: 0;
@@ -1662,9 +1627,7 @@ a {
   gap: 12px;
 }
 
-/* ==========================================================================
-   FAQ Acordeón (HU-41)
-   ========================================================================== */
+/* FAQ */
 .faq-section {
   background-color: var(--bg-cream);
 }
@@ -1719,9 +1682,7 @@ a {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Contacto (HU-20)
-   ========================================================================== */
+/* ContactoFidel2026@gmail.com*/
 .contact-section {
   background-color: var(--bg-white);
   border-top: 1px solid var(--border);
@@ -1789,9 +1750,7 @@ a {
   resize: vertical;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/* FOOTER*/
 .site-footer {
   background-color: var(--ink);
   color: var(--mint);
@@ -1836,9 +1795,7 @@ a {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   Modales y Toast (HU-31, HU-39, HU-40)
-   ========================================================================== */
+/*modales y toast*/
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1942,9 +1899,7 @@ a {
   box-shadow: var(--shadow-lg);
 }
 
-/* ==========================================================================
-   Adaptación Responsive: Tablet (768px - 1024px)
-   ========================================================================== */
+/*resonsive adaptive - tablet*/
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1969,9 +1924,7 @@ a {
   }
 }
 
-/* ==========================================================================
-   Adaptación Responsive: Mobile (< 768px)
-   ========================================================================== */
+/*para mobile*/
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
@@ -2020,7 +1973,7 @@ a {
     background-color: var(--mint-soft);
   }
 
-  /* Tipografía móvil (Guía de estilos: 31px) */
+  /* tipografia pa mobile*/
   .hero-title {
     font-size: 31px;
   }
@@ -2139,7 +2092,7 @@ a {
   animation: vtecBarGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-/* Encuadre de foto real en tarjetas de resultados */
+/*fotito para los resultado - ajuste*/
 .result-card-top.has-photo {
   padding: 0;
   height: 185px;
@@ -2172,7 +2125,7 @@ a {
   box-shadow: 0 4px 12px rgba(16, 42, 42, 0.25);
 }
 
-/* Foto real dentro de la Ficha de Detalle */
+/*foto dentro de la ficha de detalle*/
 .detail-photo-banner {
   width: 100%;
   height: 260px;
