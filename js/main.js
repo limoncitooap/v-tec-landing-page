@@ -957,16 +957,14 @@
     }
   ];
 
-  /* ------------------------------------------------------------------------
-     3. Estado de la Aplicación y Claves de Persistencia (HU-23)
-     ------------------------------------------------------------------------ */
+  /*Estadp de la aplicacion*/
   const STORAGE_PROGRESS_KEY = 'vtec_wizard_progress_v1';
   const STORAGE_SAVED_KEY = 'vtec_saved_result_v1';
 
   const state = {
     step: 1, // 1, 2, 3, 'loading', 'results', 'detail'
     bodyType: null,
-    priorities: {}, // { id: weight (1..10) }
+    priorities: {}, // { id: weight (1 - 10) } pal puntaje ps
     budget: 35000,
     results: [],
     selectedCompare: [],
@@ -975,9 +973,7 @@
     isNavigating: false
   };
 
-  /* ------------------------------------------------------------------------
-     4. Referencias al DOM
-     ------------------------------------------------------------------------ */
+  /*Referencias del DOM*/
   const els = {
     mobileMenuBtn: document.getElementById('mobile-menu-btn'),
     mainNav: document.getElementById('main-nav'),
@@ -1076,9 +1072,7 @@
     toast: document.getElementById('toast')
   };
 
-  /* ------------------------------------------------------------------------
-     5. Utilidades (Formato Soles, Toast, Clipboard, LocalStorage)
-     ------------------------------------------------------------------------ */
+  /*utilidades: soles,toast, etcccc */
   function formatPEN(value) {
     return 'S/ ' + Number(value).toLocaleString('es-PE');
   }
@@ -1123,7 +1117,7 @@
       };
       localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(payload));
     } catch {
-      // Silencioso si el navegador bloquea storage
+
     }
   }
 
@@ -1131,7 +1125,7 @@
     try {
       localStorage.removeItem(STORAGE_PROGRESS_KEY);
     } catch {
-      // No-op
+      
     }
   }
 
@@ -1170,9 +1164,8 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     6. Control de Vistas y Barra de Progreso (HU-05, HU-21)
-     ------------------------------------------------------------------------ */
+  /*control de vistas y barra del progre*/
+  
   function showView(viewKey, shouldScroll = false) {
     state.step = viewKey;
     Object.entries(els.views).forEach(([key, node]) => {
@@ -1206,9 +1199,7 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     7. Renderizado Paso 1: Carrocería (HU-01, HU-04)
-     ------------------------------------------------------------------------ */
+  /*renderizado IRL-> carrocerias firtss*/
   function renderBodyOptions() {
     els.bodyOptions.innerHTML = BODY_TYPES.map((item) => {
       const selected = state.bodyType === item.id;
@@ -1244,9 +1235,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     8. Renderizado Paso 2: Prioridades (HU-06, HU-07, HU-08, HU-09)
-     ------------------------------------------------------------------------ */
+  /*Renderizado-> prioridades*/
   function renderPriorityOptions() {
     const selectedIds = Object.keys(state.priorities);
     els.priorityCounter.innerHTML = `<strong>${selectedIds.length}</strong> de 3 seleccionadas`;
@@ -1305,7 +1294,7 @@
       `;
     }).join('');
 
-    // Resumen de prioridades elegidas (HU-09)
+    // resumen de prioridades elegidas
     if (selectedIds.length > 0) {
       els.prioritySummary.classList.remove('hidden');
       els.prioritySummaryChips.innerHTML = selectedIds
@@ -1346,7 +1335,7 @@
       });
     });
 
-    // Eventos de sliders de importancia
+    // Eventos de importancia
     els.priorityOptions.querySelectorAll('[data-weight-slider]').forEach((slider) => {
       slider.addEventListener('input', (e) => {
         const id = slider.dataset.weightSlider;
@@ -1359,7 +1348,7 @@
       });
     });
 
-    // Eventos para quitar desde el resumen (HU-09 CA02)
+    // Eventos para quitar desde el resumen
     els.prioritySummaryChips.querySelectorAll('[data-remove-chip]').forEach((btn) => {
       btn.addEventListener('click', () => {
         delete state.priorities[btn.dataset.removeChip];
@@ -1393,9 +1382,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     9. Paso 3: Presupuesto y Margen Inteligente ±15% (HU-10, HU-18)
-     ------------------------------------------------------------------------ */
+  /*prsupuesto y margen*/
   function syncBudgetUI(amount) {
     const safeNum = Number(amount);
     els.budgetNumber.value = isNaN(safeNum) ? '' : safeNum;
@@ -1407,17 +1394,14 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     10. Motor Algorítmico de Compatibilidad y Diagnóstico de Tensión
-         (HU-11, HU-13, HU-17, HU-18)
-     ------------------------------------------------------------------------ */
+  /*compatibilidad*/
   function calculateDiagnosis() {
     const budget = state.budget;
     const minBudget = Math.round(budget * 0.85);
     const maxBudget = Math.round(budget * 1.15);
     const selectedEntries = Object.entries(state.priorities); // [[id, weight], ...]
 
-    // 1. Filtrar por carrocería y margen ±15% de presupuesto
+    // c filtra por carroceria y adiciona un margen del 15%
     const candidates = VEHICLES.filter((v) => {
       if (v.body !== state.bodyType) return false;
       return v.priceMin <= maxBudget && v.priceMax >= minBudget;
@@ -1429,7 +1413,7 @@
       return;
     }
 
-    // 2. Calcular puntaje de compatibilidad ponderado
+    // calculo de puntaje
     const totalWeight = selectedEntries.reduce((acc, [, w]) => acc + w, 0) || 1;
 
     const scored = candidates.map((vehicle) => {
@@ -1447,12 +1431,12 @@
 
       const basePct = (weightedSum / (totalWeight * 10)) * 100;
 
-      // Ajuste financiero: leve penalización si el auto entra solo por el margen superior +15%
+      // Ajuste financiero - leve penalizacion si el auto entra solo por el margen de 15%
       const inExactBudget = vehicle.priceMin <= budget;
       const budgetPenalty = inExactBudget ? 0 : 6;
       const finalPct = Math.max(54, Math.min(98, Math.round(basePct - budgetPenalty)));
 
-      // Identificar factores principales que impulsaron la recomendación
+      // factores que impulsaron la recomendacion
       const topFactors = factorScores
         .sort((a, b) => b.attrScore * b.weight - a.attrScore * a.weight)
         .map((f) => PRIORITIES.find((p) => p.id === f.id).label);
@@ -1466,11 +1450,11 @@
       };
     });
 
-    // Ordenar de mayor a menor compatibilidad y tomar Top 3
+    // ordenar de mayor a menor compatibilidad y tomar Top 3
     scored.sort((a, b) => b.compatibility - a.compatibility);
     state.results = scored.slice(0, 3);
 
-    // 3. Detección de tensión entre prioridades y presupuesto (HU-13)
+    //deteccion de tension entre prioridades y presupuesto 
     state.tensionInfo = evaluateTension(state.results[0], selectedEntries);
   }
 
@@ -1483,7 +1467,7 @@
       (prioIds.includes('deportividad') && prioIds.includes('ahorro')) ||
       (prioIds.includes('offroad') && prioIds.includes('comodidad') && state.budget < 50000);
 
-    // Encontrar la prioridad con menor peso relativo o menor desempeño en el top 1
+    // encontrar la prioridad con menor peso relativo o menor desempeño en el top 1
     const sortedByGap = [...topVehicle.factorScores].sort((a, b) => {
       const gapA = a.attrScore - a.weight;
       const gapB = b.attrScore - b.weight;
@@ -1494,7 +1478,7 @@
     const weakest = sortedByGap[0];
     const weakestMeta = PRIORITIES.find((p) => p.id === weakest.id);
 
-    // Mostrar aviso cuando compatibilidad < 86%, hay par en tensión o el top 1 excede el presupuesto exacto
+  
     if (topVehicle.compatibility < 86 || hasConflictPair || !topVehicle.inExactBudget || weakest.attrScore <= 6) {
       const lowestWeightEntry = [...selectedEntries].sort((a, b) => a[1] - b[1])[0];
       const suggestedToYield =
@@ -1511,9 +1495,7 @@
     return null;
   }
 
-  /* ------------------------------------------------------------------------
-     11. Renderizado Pantalla de Resultados (HU-12, HU-13, HU-17, HU-31, HU-42)
-     ------------------------------------------------------------------------ */
+  /* PANTLLA DE RESULTADOS RENDER*/
   function renderResults() {
     state.selectedCompare = [];
     updateCompareButton();
@@ -1536,7 +1518,6 @@
       ${prioBadges}
     `;
 
-    // Estado vacío (HU-17)
     if (state.results.length === 0) {
       els.resultsEmpty.classList.remove('hidden');
       els.resultsContent.classList.add('hidden');
@@ -1608,7 +1589,7 @@
       })
       .join('');
 
-    // Aviso de atributo a ceder (HU-13)
+    // TRIBUTO A CEDER
     if (state.tensionInfo) {
       els.tensionAlert.classList.remove('hidden');
       els.tensionMessage.textContent = state.tensionInfo.message;
@@ -1623,14 +1604,14 @@
       });
     });
 
-    // Bind copiar modelo (HU-39)
+    // Bind copiar modelo
     els.resultsGrid.querySelectorAll('[data-copy-model]').forEach((btn) => {
       btn.addEventListener('click', () => {
         copyToClipboard(btn.dataset.copyModel);
       });
     });
 
-    // Bind checkboxes comparador (HU-31)
+    // Bind checkboxes comparador
     els.resultsGrid.querySelectorAll('[data-compare-id]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const id = chk.dataset.compareId;
@@ -1717,10 +1698,7 @@
     openModal('modal-compare');
   }
 
-  /* ------------------------------------------------------------------------
-     12. Ficha de Detalle Técnica y Soporte en Perú
-         (HU-15, HU-16, HU-23, HU-39, HU-42, HU-43, HU-44)
-     ------------------------------------------------------------------------ */
+  /* ficha de detalle tencnica y soporte in Peru*/
   function openVehicleDetail(vehicleId, overrideObj = null) {
     const vehicle =
       overrideObj ||
@@ -1738,7 +1716,7 @@
     els.detailYears.textContent = vehicle.years;
     els.detailPriceBadge.textContent = `${formatPEN(vehicle.priceMin)} – ${formatPEN(vehicle.priceMax)}`;
     els.detailBodyBadge.textContent = vehicle.body;
-    // Foto real del vehículo en la ficha (con ocultamiento limpio si aún no existe el archivo)
+    // Foto real del vehículo en la ficha
     const detailBanner = document.getElementById('detail-photo-banner');
     const detailImg = document.getElementById('detail-car-img');
     if (detailBanner && detailImg) {
@@ -1749,7 +1727,7 @@
     }
     els.btnCopyDetailModel.dataset.copyValue = `${vehicle.brand} ${vehicle.model} ${vehicle.years}`;
 
-    // Anillo SVG de compatibilidad (HU-42)
+    // SVG de compatilibidad
     const radius = 48;
     const circumference = 2 * Math.PI * radius;
     const offset = circumference - (compat / 100) * circumference;
@@ -1773,7 +1751,7 @@
       </svg>
     `;
 
-    // Consumo destacado (HU-44)
+    // Consumo
     if (vehicle.consumption && vehicle.consumption.main) {
       els.detailConsumptionMain.textContent = vehicle.consumption.main;
       els.detailConsumptionBreakdown.textContent = `Urbano: ${vehicle.consumption.urban} · Carretera: ${vehicle.consumption.highway} · Mixto: ${vehicle.consumption.mixed}`;
@@ -1782,7 +1760,7 @@
       els.detailConsumptionBreakdown.textContent = 'Dato referencial no registrado en el dataset local';
     }
 
-    // Advertencia de mantenimiento especializado (HU-43)
+    // Advertencia de mantenimiento especializado
     if (vehicle.complexMaintenance) {
       els.detailComplexWrap.classList.remove('hidden');
       els.detailComplexReason.textContent = vehicle.complexReason;
@@ -1792,7 +1770,7 @@
       els.detailComplexWrap.classList.add('hidden');
     }
 
-    // Ficha técnica (HU-15)
+    // Ficha tecnica
     const specRows = [
       ['Generación / Años', vehicle.years],
       ['Motor', vehicle.specs?.motor],
@@ -1814,7 +1792,7 @@
       )
       .join('');
 
-    // Factores que influyeron en el puntaje (HU-15 CA02)
+    // Factores que influyeron en el puntaje 
     const factors = vehicle.topFactors && vehicle.topFactors.length > 0
       ? vehicle.topFactors
       : ['Compatibilidad general', `Carrocería ${vehicle.body}`];
@@ -1823,7 +1801,7 @@
       .map((f) => `<span class="chip">${f}</span>`)
       .join('');
 
-    // Soporte en Perú (HU-16 — siempre visible, incluso si es Bajo)
+    // Soporte en Peru
     els.detailSupportText.textContent = vehicle.supportText;
     els.detailSupportLevel.textContent = `Soporte en Perú: ${vehicle.supportLevel}`;
     els.detailSupportLevel.className = '';
@@ -1839,15 +1817,13 @@
     els.detailTipTitle.textContent = vehicle.tipTitle;
     els.detailTipText.textContent = vehicle.tipText;
 
-    // Mostrar/ocultar botón "Volver a resultados" si vino directo de guardado
+    // Mostrar/ocultar boton "Volver a resultados" 
     els.btnBackToResults.classList.toggle('hidden', state.results.length === 0);
 
     showView('detail', true);
   }
 
-  /* ------------------------------------------------------------------------
-     13. Modales y Accesibilidad (HU-30, HU-31, HU-40)
-     ------------------------------------------------------------------------ */
+  /*accesibilidad y modales*/
   function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
@@ -1862,9 +1838,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     14. Eventos Globales
-     ------------------------------------------------------------------------ */
+  /*eventos en general*/
   function bindEvents() {
     // Menú responsive móvil (HU-19)
     els.mobileMenuBtn.addEventListener('click', () => {
@@ -1879,7 +1853,7 @@
       });
     });
 
-    // Botones de inicio del diagnóstico sin duplicar estado (HU-21)
+    // botones de inicio del diagnostico
     [els.btnStartHero, els.btnStartSecondary].forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1896,7 +1870,7 @@
       });
     });
 
-    // Abrir resultado guardado en localStorage (HU-23)
+    // Abrir resultado guardado el el localstorage
     els.btnOpenSaved.addEventListener('click', () => {
       try {
         const raw = localStorage.getItem(STORAGE_SAVED_KEY);
@@ -1909,7 +1883,7 @@
       }
     });
 
-    // Paso 1 -> Paso 2 (HU-01, HU-05)
+  
     els.btnStep1Next.addEventListener('click', () => {
       if (!state.bodyType) {
         els.step1Error.textContent = 'Debes seleccionar un tipo de carrocería para continuar.';
@@ -1920,7 +1894,7 @@
       showView(2, true);
     });
 
-    // Paso 2 -> Volver / Paso 3 (HU-04, HU-07, HU-08, HU-09)
+   
     els.btnStep2Back.addEventListener('click', () => {
       els.step2Error.textContent = '';
       renderBodyOptions();
@@ -1937,7 +1911,7 @@
       showView(3, true);
     });
 
-    // Paso 3: Presupuesto (HU-10, HU-18)
+    // Presupuesto 
     els.budgetSlider.addEventListener('input', (e) => {
       state.budget = Number(e.target.value);
       els.step3Error.textContent = '';
@@ -1964,7 +1938,7 @@
       showView(2, true);
     });
 
-    // Calcular diagnóstico con estado de carga (HU-10, HU-11, HU-26)
+    // Calcular diagnostico con estado de carga 
     els.btnCalculate.addEventListener('click', () => {
       const amount = Number(els.budgetNumber.value);
       if (!els.budgetNumber.value || isNaN(amount) || amount < 5000) {
@@ -1983,7 +1957,6 @@
       }, 650);
     });
 
-    // Reajuste desde resultados y estado vacío (HU-14, HU-17)
     els.btnEditSearch.addEventListener('click', () => {
       renderPriorityOptions();
       showView(2, true);
@@ -2004,10 +1977,10 @@
       showView(1, true);
     });
 
-    // Comparador (HU-31)
+    // Comparador
     els.btnOpenCompare.addEventListener('click', openCompareModal);
 
-    // Ficha de detalle: volver, copiar, alerta mantenimiento, guardar y reiniciar
+    // Ficha de detalle - volver, copiar, alerta mantenimiento, guardar y reiniciar
     els.btnBackToResults.addEventListener('click', () => {
       showView('results', true);
     });
@@ -2036,7 +2009,7 @@
       }
     });
 
-    // Reinicio completo con modal de confirmación (HU-40)
+    // Reinicio completo con modal de confirmación 
     [els.btnResetWizard, els.btnDetailRestart].forEach((btn) => {
       btn.addEventListener('click', () => openModal('modal-reset'));
     });
@@ -2061,7 +2034,7 @@
       showToast('Diagnóstico reiniciado.');
     });
 
-    // Acordeón FAQ excluyente (HU-41)
+    // FAQ
     els.faqList.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -2078,7 +2051,7 @@
       });
     });
 
-    // Formulario de Contacto con validación (HU-20)
+    // Formulario de Contacto 
     els.contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = els.contactName.value.trim();
@@ -2121,7 +2094,7 @@
       });
     });
 
-    // Cierre de modales por botón, clic fuera o tecla Escape (HU-30)
+    // Cierre de modales por boton o esc
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
       btn.addEventListener('click', closeAllModals);
     });
@@ -2137,9 +2110,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     15. Inicialización
-     ------------------------------------------------------------------------ */
+  /* Inicializacion*/
   function init() {
     restoreProgress();
     renderBodyOptions();
