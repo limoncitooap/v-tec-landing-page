@@ -1541,7 +1541,8 @@
           : `<span class="budget-pill flex-margin">En margen +15%</span>`;
 
         return `
-         <div class="result-card-top has-photo">
+         <article class="result-card">
+            <div class="result-card-top has-photo">
               <span class="result-rank">0${index + 1}</span>
               <img
                 src="../assets/images/${v.id}.jpg"
